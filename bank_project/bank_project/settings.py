@@ -103,9 +103,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'uk'
+TIME_ZONE = 'Europe/Kyiv'
 
-TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
@@ -130,8 +130,6 @@ MAILERS = {
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / 'media'
 
-LOGIN_REDIRECT_URL = "tasks:task-list"
-LOGOUT_REDIRECT_URL = "tasks:task-list"
-
-
-LOGIN_URL = "/login/"
+LOGIN_REDIRECT_URL = "Bank:home"
+LOGOUT_REDIRECT_URL = "Bank:home"
+LOGIN_URL = "Bank:login"

@@ -1,0 +1,23 @@
+
+{% extends 'Bank/base.html' %}
+
+{% block title %}Вхід | Bank System{% endblock %}
+
+{% block content %}
+<div class="form-box">
+    <h2>Вхід до акаунта</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">Увійти</button>
+    </form>
+
+    <p style="margin-top: 15px;">
+        Немає акаунта?
+        <a href="{% url 'Bank:register' %}">Зареєструватися</a>
+    </p>
+</div>
+{% endblock %}

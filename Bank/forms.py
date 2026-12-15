@@ -36,7 +36,23 @@ class TransactionForm(forms.ModelForm):
         model = Transaction
         fields = [
             'account',
+            'target_account',
             'transaction_type',
             'amount',
             'description'
         ]
+
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop('user', None)
+        super().__init__(*args, **kwargs)
+
+        if user:
+            self.fields['account'].queryset = BankAccount.objects.filter(
+                client__user=user
+            )
+            self.fields['target_account'].queryset = BankAccount.objects.filter(
+                client__user=user
+            )
+
+        self.fields['target_account'].required = False
+        self.fields['target_account'].label = 'Рахунок отримувача'

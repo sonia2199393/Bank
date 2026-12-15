@@ -1,6 +1,12 @@
 {% extends 'Bank/base.html' %}
 {% block content %}
+
 <h2>Історія транзакцій</h2>
+
+<a class="btn" href="{% url 'Bank:transaction_create' %}">
+    Створити транзакцію
+</a>
+
 {% for transaction in transactions %}
 <div class="form-box">
     <h3>{{ transaction.get_transaction_type_display }}</h3>
@@ -12,4 +18,5 @@
 {% empty %}
 <p>Транзакцій поки немає.</p>
 {% endfor %}
+
 {% endblock %}

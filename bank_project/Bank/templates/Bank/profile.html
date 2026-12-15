@@ -1,10 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends 'Bank/base.html' %}
 
-</body>
-</html>
+{% block content %}
+
+<h2>Мій профіль</h2>
+
+{% if client %}
+
+<div class="form-box">
+    <h3>{{ client.first_name }} {{ client.last_name }}</h3>
+    <p>Email: {{ client.email }}</p>
+    <p>Телефон: {{ client.phone }}</p>
+</div>
+
+<h3>Мої рахунки</h3>
+
+{% for account in accounts %}
+<div class="form-box">
+    <p>Номер рахунку: {{ account.account_number }}</p>
+    <p>Баланс: {{ account.balance }} {{ account.currency }}</p>
+</div>
+{% empty %}
+<p>Рахунків поки немає.</p>
+{% endfor %}
+
+{% else %}
+
+<div class="form-box">
+    <p>Ви ще не створили профіль клієнта.</p>
+    <a class="btn" href="{% url 'Bank:client_create' %}">
+        Створити профіль клієнта
+    </a>
+</div>
+
+{% endif %}
+
+{% endblock %}

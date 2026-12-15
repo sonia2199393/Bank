@@ -1,11 +1,20 @@
 
 from django.db import models
+from django.core.validators import RegexValidator
 from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator
 from decimal import Decimal
 
 
 class Client(models.Model):
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name="client",
+        null=True,
+        blank=True
+    )
+
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
@@ -14,7 +23,6 @@ class Client(models.Model):
 
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
-
 
 class BankAccount(models.Model):
     CURRENCY_CHOICES = [
@@ -28,13 +36,25 @@ class BankAccount(models.Model):
         on_delete=models.CASCADE,
         related_name='accounts'
     )
-    account_number = models.CharField(max_length=29, unique=True)
+    account_number = models.CharField(
+        max_length=29,
+        unique=True,
+        validators=[
+            RegexValidator(
+                regex=r'^UA\d{27}$',
+                message='IBAN має починатися з UA і містити 29 символів.'
+            )
+        ]
+    )
+
     balance = models.DecimalField(
         max_digits=12,
         decimal_places=2,
         default=0,
-        validators=[MinValueValidator(Decimal('0.00'))]
+        validators=[MinValueValidator(Decimal('0.00'))],
+        verbose_name='Баланс'
     )
+
     currency = models.CharField(
         max_length=3,
         choices=CURRENCY_CHOICES,
@@ -52,7 +72,16 @@ class BankCard(models.Model):
         on_delete=models.CASCADE,
         related_name='cards'
     )
-    card_number = models.CharField(max_length=16, unique=True)
+    card_number = models.CharField(
+        max_length=16,
+        unique=True,
+        validators=[
+            RegexValidator(
+                regex=r'^\d{16}$',
+                message='Номер картки має містити рівно 16 цифр.'
+            )
+        ]
+    )
     expiry_date = models.DateField()
     is_active = models.BooleanField(default=True)
 
@@ -71,6 +100,14 @@ class Transaction(models.Model):
         BankAccount,
         on_delete=models.CASCADE,
         related_name='transactions'
+    )
+    target_account = models.ForeignKey(
+        BankAccount,
+        on_delete=models.SET_NULL,
+        related_name='incoming_transactions',
+        null=True,
+        blank=True,
+        verbose_name='Рахунок отримувача'
     )
     transaction_type = models.CharField(
         max_length=10,

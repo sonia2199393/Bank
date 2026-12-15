@@ -1,6 +1,12 @@
 {% extends 'Bank/base.html' %}
 {% block content %}
+
 <h2>Банківські картки</h2>
+
+<a class="btn" href="{% url 'Bank:card_create' %}">
+    Створити картку
+</a>
+
 {% for card in cards %}
 <div class="form-box">
     <h3>{{ card }}</h3>
@@ -11,4 +17,5 @@
 {% empty %}
 <p>Карток поки немає.</p>
 {% endfor %}
+
 {% endblock %}

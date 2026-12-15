@@ -1,0 +1,22 @@
+
+{% extends 'Bank/base.html' %}
+
+{% block title %}{{ title|default:"Форма" }} | Bank System{% endblock %}
+
+{% block content %}
+
+<div class="form-box">
+    <h2>{{ title|default:"Форма" }}</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button class="btn" type="submit">
+            Зберегти
+        </button>
+    </form>
+</div>
+
+{% endblock %}

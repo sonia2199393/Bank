@@ -1,10 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
 
-</body>
-</html>
+{% extends 'Bank/base.html' %}
+
+{% block title %}Реєстрація | Bank System{% endblock %}
+
+{% block content %}
+<div class="form-box">
+    <h2>Створення акаунта</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Зареєструватися
+        </button>
+    </form>
+
+    <p style="margin-top: 15px;">
+        Вже маєте акаунт?
+        <a href="{% url 'Bank:login' %}">Увійти</a>
+    </p>
+</div>
+{% endblock %}
